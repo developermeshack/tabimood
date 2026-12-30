@@ -2,9 +2,9 @@
 
 One app for the web, Android and iPhone.
 
-**Live:** https://developermeshack.github.io/tabimood/
+**Live:** https://tabimood.onrender.com
 
-The live page is served by GitHub Pages from `docs/`. GitHub Pages cannot run a server, so on that address people copy and paste locked messages. Automatic delivery needs `server.js` online too.
+Render runs `server.js`, which serves the app from `docs/` and passes on locked messages. Every push to `main` deploys again.
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/developermeshack/tabimood)
 
