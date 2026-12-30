@@ -1,0 +1,1 @@
+{"name":"tabimood","version":"1.0.0","private":true,"type":"module","engines":{"node":">=20.11"},"scripts":{"start":"node server.js","test":"node --test"},"devDependencies":{"@capacitor/android":"^7.0.0","@capacitor/cli":"^7.0.0","@capacitor/core":"^7.0.0","@capacitor/ios":"^7.0.0"}}

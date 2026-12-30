@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: tabimood
+    runtime: node
+    plan: free
+    buildCommand: "true"
+    startCommand: npm start
+    healthCheckPath: /api/ping
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: BEHIND_PROXY
+        value: "1"
+      - key: TMDB_KEY
+        sync: false
+      - key: YOUTUBE_KEY
+        sync: false
