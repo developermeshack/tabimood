@@ -20,7 +20,7 @@ button,.btn,select,input,textarea{font:inherit;color:inherit}
 button,.btn{min-height:44px;padding:9px 18px;border-radius:99px;border:2px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .go{background:var(--red);border-color:var(--red);color:var(--on)}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
-textarea,select,input[type=text]{width:100%;min-height:44px;padding:11px 14px;border:2px solid var(--line);border-radius:14px;background:var(--panel)}
+textarea,select,input[type=text],input[type=email],input[type=password]{width:100%;min-height:44px;padding:11px 14px;border:2px solid var(--line);border-radius:14px;background:var(--panel)}
 textarea{min-height:104px;resize:vertical}input[type=range]{width:100%;height:32px;accent-color:var(--red);margin:0}
 label{font-weight:600;display:block}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.stack{display:grid;gap:14px}.soft{color:var(--soft);font-size:15px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
@@ -55,7 +55,7 @@ main>section{padding-block:clamp(24px,4vw,48px) 64px}
 </style>
 <header><div class="wrap"><h1>TabiMood</h1><div class="row" style="justify-content:flex-end"><button id="colB" aria-expanded="false" aria-controls="cols">Colours</button><button id="hide">Hide screen</button></div></div>
 <div id="cols" class="wrap" hidden><div class="panel row" style="margin-bottom:14px"><div class="row" id="sw" role="group" aria-label="Colour"></div><label for="tone_">Light or dark</label><select id="tone_" style="width:auto"><option value="">Match my device</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></header>
-<nav aria-label="Sections"><div class="wrap"><a href="#today">Today</a><a href="#watch">Watch</a><a href="#trust">Trust check</a><a href="#go">Do and go</a><a href="#messages">Messages</a><a href="#story">Your story</a></div></nav>
+<nav aria-label="Sections"><div class="wrap"><a href="#today">Today</a><a href="#watch">Watch</a><a href="#trust">Trust check</a><a href="#go">Do and go</a><a href="#messages">Messages</a><a href="#story">Your story</a><a href="#account" id="navA" hidden>Account</a></div></nav>
 <main>
 <section id="p-today"><div class="wrap stack" style="gap:28px">
 <div class="two">
@@ -131,6 +131,7 @@ main>section{padding-block:clamp(24px,4vw,48px) 64px}
 <div><label for="aTime">Time</label><select id="aTime"><option value="30">30 minutes</option><option value="120" selected>An evening</option><option value="999">A whole day</option></select></div>
 <div><label for="area">Your area</label><input type="text" id="area" placeholder="Blank uses near me"></div></div>
 <div id="acts"></div>
+<div class="panel stack"><h3>Ask each other</h3><div class="row" id="dks"></div><p class="say" id="dq" style="font-size:26px"></p><div><button id="dn">Next question</button></div><div id="dUp"></div></div>
 <div class="stack"><h2>Places near you</h2><p>Each button opens Google Maps, which uses your phone's live location to show what is close and open.</p></div>
 <div id="places"></div>
 <div class="warn stack"><h2>Talk to a person</h2><div class="lines" id="lines"></div></div>
@@ -166,6 +167,15 @@ main>section{padding-block:clamp(24px,4vw,48px) 64px}
 <div class="row"><button id="demo">Show an example month</button><button id="copyH">Copy as text</button><button id="wipe">Delete everything</button></div><p id="hMsg" role="status" class="soft"></p>
 <p class="soft">Hide screen covers the app with a shopping list. Tap its title twice to come back. Anyone who unlocks this device can open the app, so delete your history if that worries you.</p>
 </div></section>
+<section id="p-account" hidden><div class="wrap stack" style="gap:26px"><h2>Your account</h2><p id="aMsg" role="status" style="font-weight:600"></p>
+<div class="two"><div class="stack">
+<div class="panel stack" id="aOut"><h3>Sign in or join</h3><p class="soft">You can use TabiMood without an account. You need one to buy or share Premium.</p><form id="aForm" class="stack"><label for="aE">Email</label><input type="email" id="aE" autocomplete="email" required><label for="aP">Password</label><input type="password" id="aP" autocomplete="current-password" minlength="8" required><label class="chk" style="border:0"><input type="checkbox" id="adult">I am 18 or over (needed to join)</label><div class="row"><button class="go" name="how" value="in">Sign in</button><button name="how" value="up">Create account</button><button type="button" id="forgot" hidden>Forgot password</button></div></form></div>
+<div class="panel stack" id="aReset" hidden><h3>Choose a new password</h3><form id="rForm" class="stack"><input type="password" id="rP" aria-label="New password" autocomplete="new-password" minlength="8" required><div><button class="go">Save password</button></div></form></div>
+<div class="panel stack" id="aIn" hidden><h3 id="aMail" style="overflow-wrap:anywhere"></h3><div><b>Your partner code</b><p class="say" id="inv"></p><p id="pState"></p></div><form id="pForm" class="stack"><label for="pc">Got a code from your partner?</label><input type="text" id="pc" autocomplete="off" required><div><button>Link us</button></div></form><div class="row"><button id="unlink">Unlink</button><button id="out">Sign out</button></div>
+<details><summary style="cursor:pointer;padding:6px 0">Delete my account</summary><form id="dForm" class="stack" style="padding-top:8px"><p>This removes your account and any Premium time left. It cannot be undone.</p><input type="password" id="dP" aria-label="Your password" autocomplete="current-password" required><div><button>Delete account</button></div></form></details></div></div>
+<div class="stack"><div class="warn stack"><h2 id="planT"></h2><p id="planD"></p><ul style="margin:0;padding-left:20px"><li>Movie matches that suit you and your partner together</li><li>Your full story and every pattern, not only the last 7 check-ins</li><li>All five decks of couple questions</li><li>Every colour theme</li></ul><div class="row" id="plans" style="color:var(--ink)"></div></div>
+<div class="panel stack"><h3>Always free</h3><p>The mood check, trust check, private messages and every help line.</p><h3>What we store</h3><p>Your email, a scrambled password, your plan and payments. Your moods, words and ratings stay on your phone. We hold locked messages we cannot read until they are delivered.</p></div></div></div>
+</div></section>
 </main>
 <div id="cover" hidden><h2 id="coverT" tabindex="0" style="font-family:Arial;font-size:26px;cursor:default">Shopping list</h2><ul><li>Milk</li><li>Bread</li><li>Rice, 2 kg</li><li>Onions</li><li>Tomatoes</li><li>Cooking oil</li><li>Soap</li></ul></div>
 
@@ -178,6 +188,11 @@ let S=base(),text=EX,example=true,shown=6,last=null,demo=false,lucky=null;
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S={...S,...o}}catch(e){}
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
+/* ---------- account and premium: only when the TabiMood server is there ---------- */
+let srv=null,acct=null;
+const prem=()=>!srv?.pay||!!acct?.premium;
+const call=async(p,b)=>{const r=await fetch('api/'+p,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{}),j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'No connection. Try again.');return j};
+const upsell=t=>`<p>${t} <a href="#account">See Premium</a></p>`;
 /* ---------- mood engine ---------- */
 const MOOD={joy:'Happy',love:'In love',sad:'Sad',angry:'Angry',jealous:'Suspicious',lonely:'Lonely',bored:'Bored',anxious:'Anxious',guilty:'Guilty',confused:'Confused',hurt:'Betrayed',tempted:'Tempted'};
 const LEX={
@@ -313,7 +328,7 @@ function rank(r){
   const q=$('q').value.trim().toLowerCase();return !q||(x.t+x.d).toLowerCase().includes(q)
  }).map(x=>{
   let a=score(x.v,S.taste),b=a,why=[];
-  if(S.who==='couple'){b=score(x.v,S.ptaste);a=.65*Math.min(a,b)+.35*(a+b)/2;why.push('neither of you hates it')}
+  if(S.who==='couple'&&prem()){b=score(x.v,S.ptaste);a=.65*Math.min(a,b)+.35*(a+b)/2;why.push('neither of you hates it')}
   if(S.who==='friends'){a+=x.v[3]*2+x.v[4]*2;if(x.v[3]+x.v[4]>3)why.push('good to shout at together')}
   if(x.y>=2026){a+=3;why.push('new')}
   if(md==='heal'&&x.v[1]===3)why.push('tender');if(md==='heal'&&!x.film&&x.v[5]===0)why.push('nobody cheats');
@@ -427,7 +442,7 @@ function render(){
 }
 function cards(list,r){
  const cr=cheatRule(r);
- $('watchWhy').textContent=`Tonight's picks are ${MTXT[modeNow(r)]}.`+(S.cheat==='auto'&&cr==='hide'?' Cheating storylines are hidden because they may sting right now. You can switch them back on.':'');
+ $('watchWhy').textContent=`Tonight's picks are ${MTXT[modeNow(r)]}.`+(S.cheat==='auto'&&cr==='hide'?' Cheating storylines are hidden because they may sting right now. You can switch them back on.':'')+(S.who==='couple'&&!prem()?' These match your taste only. Premium matches both of you.':'');
  if(lucky)list=[...list.filter(x=>x.t===lucky),...list.filter(x=>x.t!==lucky)];
  $('cards').innerHTML=list.slice(0,shown).map(x=>`<article class="card">${cover(x)}<div><div class="top"><h3>${esc(x.t)}</h3><span class="fit">${x.score}%</span></div><p>${esc(x.d)}</p><p class="soft">${x.film?'Movie, '+x.y+(x.min?', '+Math.floor(x.min/60)+' h '+x.min%60+' min':''):'Series, about '+x.min+' min an episode'}${x.why.length?'. Why: '+x.why.join(', '):''}.${x.flag?' Contains '+(x.flag==='assault'?'sexual assault':'abuse or control')+'.':''}</p><div class="row"><a class="btn go" href="https://www.netflix.com/search?q=${encodeURIComponent(x.t)}">Netflix</a><a class="btn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(x.t+(x.film?" "+x.y:"")+" official trailer")}">Trailer</a><button data-r="1" data-n="${esc(x.t)}">Loved it</button><button data-r="-1" data-n="${esc(x.t)}">Not for me</button></div></div></article>`).join('')||'<div class="panel"><h3>Nothing left with these rules</h3><p>Pick any year, allow cheating storylines, or reset your ratings.</p></div>';
  $('more').hidden=list.length<=shown;
@@ -436,7 +451,7 @@ function example14(){const v=[[7,7,6,3,'joy'],[7,7,7,2,'love'],[6,7,5,4,'calm'],
 function story(){
  const h=demo?example14():S.hist;
  $('hNote').textContent=demo?'This is an invented example, so you can see what a month looks like.':h.length?`${h.length} check-in${h.length>1?'s':''}, oldest first.`:'No check-ins yet. Save one on Today and your two circles start to tell a story here.';
- $('hist').innerHTML=h.slice(-30).map(x=>`<figure><svg viewBox="0 0 200 100" aria-hidden="true">${pair((10-x.s.close)/10,Math.max(0,(5-x.s.trust)/2))}</svg><b>${esc(nameOf(x.top))}</b><br>${new Date(x.at).toLocaleDateString(undefined,{day:'numeric',month:'short'})}${demo?'':`<br><button data-del="${+x.at}">Remove</button>`}</figure>`).join('');
+ $('hist').innerHTML=h.slice(prem()||demo?-60:-7).map(x=>`<figure><svg viewBox="0 0 200 100" aria-hidden="true">${pair((10-x.s.close)/10,Math.max(0,(5-x.s.trust)/2))}</svg><b>${esc(nameOf(x.top))}</b><br>${new Date(x.at).toLocaleDateString(undefined,{day:'numeric',month:'short'})}${demo?'':`<br><button data-del="${+x.at}">Remove</button>`}</figure>`).join('');
  const o=[],avg=(a,k)=>a.reduce((n,x)=>n+x.s[k],0)/a.length;
  if(h.length>=3){
   const l3=h.slice(-3);if(l3.every(x=>x.s.close<=4||x.s.trust<=4))o.push('Three low check-ins in a row. This is more than a bad day, so consider a counsellor.');
@@ -445,7 +460,7 @@ function story(){
   const ct={};h.forEach(x=>ct[x.top]=(ct[x.top]||0)+1);const b=Object.entries(ct).sort((a,b)=>b[1]-a[1])[0];if(b[1]>1)o.push(`Your most common mood is ${nameOf(b[0]).toLowerCase()}, ${b[1]} times.`);
   const sw=h.slice(1).filter((x,i)=>Math.abs(x.s.close-h[i].s.close)>=4).length;if(sw>=2)o.push('Your closeness swings sharply. Notice what happens the day before each drop.');
  }else if(h.length)o.push('Patterns appear after three check-ins.');
- $('pats').innerHTML=o.map(x=>`<p>${esc(x)}</p>`).join('');$('demo').textContent=demo?'Hide the example':'Show an example month';
+ const lock=!prem()&&!demo&&o.length>1;$('pats').innerHTML=(lock?o.slice(0,1):o).map(x=>`<p>${esc(x)}</p>`).join('')+(lock?upsell(`${o.length-1} more pattern${o.length>2?'s':''} found in your check-ins.`):'');$('demo').textContent=demo?'Hide the example':'Show an example month';
 }
 function fill(){
  $('txt').value=text;$('exNote').hidden=!example;$('stageSel').value=S.stage;
@@ -488,13 +503,13 @@ let sure=0;$('wipe').onclick=()=>{if(!sure){sure=1;$('wipe').textContent='Tap ag
 $('hide').onclick=()=>{$('cover').hidden=false;$('coverT').focus({preventScroll:true});document.title='Shopping list';document.body.style.overflow='hidden'};
 const back=()=>{$('cover').hidden=true;document.title='TabiMood';document.body.style.overflow=''};$('coverT').ondblclick=back;$('coverT').onkeydown=e=>{if(e.key==='Enter')back()};
 $('coverT').style.touchAction='manipulation';
-function route(){const v=['today','watch','trust','go','messages','story'],h=v.includes(location.hash.slice(1))?location.hash.slice(1):'today';v.forEach(x=>$('p-'+x).hidden=x!==h);document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+h?(a.setAttribute('aria-current','page'),a.parentNode.scrollLeft=a.offsetLeft-90):a.removeAttribute('aria-current'));scrollTo(0,0)}
+function route(){const v=['today','watch','trust','go','messages','story','account'],h=v.includes(location.hash.slice(1))?location.hash.slice(1):'today';v.forEach(x=>$('p-'+x).hidden=x!==h);document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+h?(a.setAttribute('aria-current','page'),a.parentNode.scrollLeft=a.offsetLeft-90):a.removeAttribute('aria-current'));scrollTo(0,0)}
 addEventListener('hashchange',route);
 
 const COL=[['violet','Purple',300],['rose','Rose',12],['ocean','Ocean',235],['forest','Forest',150],['sunset','Sunset',42],['mono','Plain',300]];
 $('sw').innerHTML=COL.map(([k,l,h])=>`<button data-col="${k}" style="--s:${h}${k==='mono'?';--k:.02':''}">${l}</button>`).join('');
 function paint(){const d=document.documentElement;d.dataset.color=S.color;d.style.colorScheme=S.tone||'';$('tone_').value=S.tone;document.querySelectorAll('[data-col]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.col===S.color))}
-$('sw').onclick=e=>{const b=e.target.closest('[data-col]');if(b){S.color=b.dataset.col;paint();store()}};$('tone_').onchange=e=>{S.tone=e.target.value;paint();store()};
+$('sw').onclick=e=>{const b=e.target.closest('[data-col]');if(b){if(!prem()&&!['violet','rose'].includes(b.dataset.col)){location.hash='account';return}S.color=b.dataset.col;paint();store()}};$('tone_').onchange=e=>{S.tone=e.target.value;paint();store()};
 $('colB').onclick=()=>{const c=$('cols');c.hidden=!c.hidden;$('colB').setAttribute('aria-expanded',!c.hidden)};
 /* ---------- Claude ---------- */
 let sample=null;
@@ -506,6 +521,36 @@ $('fresh').onclick=async()=>{const b=$('fresh'),o=$('freshOut');b.disabled=true;
 function start(d){if(d&&d.S){S={...S,...d.S};text=d.text;example=d.example;$('draft').value=d.draft||''}if(S.hold&&!$('draft').value)$('draft').value=S.hold.t;paint();fill();render();tone();tick();route()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,text,example,draft:$('draft').value}));
 start(null);if(hot?.ready)hot.ready(d=>{if(d&&d.S)start(d)});else if(hot?.data?.S)start(hot.data);
+function drawAcct(){
+ if(!srv)return;$('navA').hidden=false;const a=acct,qs=new URLSearchParams(location.search),rs=qs.get('reset');
+ $('aOut').hidden=!!a||!!rs;$('aIn').hidden=!a;$('aReset').hidden=!rs;$('forgot').hidden=!srv.mail;
+ $('planT').textContent=!srv.pay?'Everything is free for now':a?.premium?'Premium is on':'TabiMood Premium';
+ $('planD').textContent=!srv.pay?'Payments are not open yet, so every feature is unlocked.':a?.premium?`Until ${new Date(a.until).toLocaleDateString()}${a.via&&!a.linked?', possibly through your partner':''}. It does not renew by itself, so you are never charged by surprise.`:'One payment covers both of you. Pay with M-Pesa or card. It does not renew by itself.';
+ $('plans').innerHTML=srv.pay?srv.plans.map(p=>`<button class="${p.id==='year'?'go':''}" data-plan="${esc(p.id)}">${a?.premium?'Add ':''}${esc(p.name)}: KSh ${Number(p.price).toLocaleString()}</button>`).join(''):'';
+ if(a){$('aMail').textContent=a.email;$('inv').textContent=a.invite;$('pState').textContent=a.via?`You are linked to ${a.via}.`:a.linked?`${a.linked} is linked to you.`:'Give this code to your partner. When they enter it here, your Premium covers them too.';$('unlink').hidden=!(a.via||a.linked);$('pForm').hidden=!!(a.via||a.linked)}
+}
+async function loadAcct(){try{acct=(await call('me')).account}catch(e){}if(!prem()&&!['violet','rose'].includes(S.color)){S.color='violet';paint()}drawAcct();render();deck()}
+const act=async(f,ok)=>{const o=$('aMsg');o.textContent='One moment';try{await f();o.textContent=ok||''}catch(e){o.textContent=e.message}};
+$('aForm').onsubmit=e=>{e.preventDefault();const up=e.submitter?.value==='up';act(async()=>{await call(up?'signup':'login',{email:$('aE').value,password:$('aP').value,adult:$('adult').checked});$('aP').value='';await loadAcct()},'You are signed in.')};
+$('forgot').onclick=()=>act(()=>call('forgot',{email:$('aE').value}),'If that email has an account, a link is on its way.');
+$('rForm').onsubmit=e=>{e.preventDefault();act(async()=>{await call('reset',{token:new URLSearchParams(location.search).get('reset'),password:$('rP').value});history.replaceState(null,'',location.pathname+'#account');await loadAcct()},'Your new password is saved.')};
+$('out').onclick=()=>act(async()=>{await call('logout',{});await loadAcct()},'You are signed out.');
+$('pForm').onsubmit=e=>{e.preventDefault();act(async()=>{await call('partner',{code:$('pc').value});await loadAcct()},'You are linked.')};
+$('unlink').onclick=()=>act(async()=>{await call('partner',{code:null});await loadAcct()},'You are no longer linked.');
+$('dForm').onsubmit=e=>{e.preventDefault();act(async()=>{await call('delete-account',{password:$('dP').value});$('dP').value='';await loadAcct()},'Your account is deleted. Moods and chats on this phone stay until you delete them under Your story.')};
+$('plans').onclick=e=>{const b=e.target.closest('[data-plan]');if(!b)return;if(!acct){$('aMsg').textContent='Sign in or create an account first, then choose your plan.';$('aE').focus();return}act(async()=>{location.href=(await call('pay',{plan:b.dataset.plan})).url})};
+async function paid(){const q=new URLSearchParams(location.search),ref=q.get('reference')||q.get('trxref');if(!ref||!srv||!acct)return;for(let i=0;i<8;i++){let s;try{s=(await call('pay/check',{reference:ref})).status}catch(e){$('aMsg').textContent=e.message;return}if(s==='paid'){history.replaceState(null,'',location.pathname+'#account');await loadAcct();$('aMsg').textContent='Thank you. Premium is on.';return}if(s==='failed'||s==='abandoned'){$('aMsg').textContent='That payment did not go through. Nothing was added.';return}$('aMsg').textContent='Waiting for the payment to be confirmed';await new Promise(r=>setTimeout(r,4000))}$('aMsg').textContent='The payment is still being confirmed. Come back to this page in a few minutes.'}
+/* ---------- couple questions ---------- */
+const DECK={'Getting closer':['When did you feel most loved by me this month?','What small thing do I do that you would miss?','What did you learn about love from your parents?','What part of your day do you wish I asked about?','When do you feel lonely, even with me?','What is a memory of us you go back to?','What makes you feel safe with me?','What have you been wanting to tell me?'],
+'Trust':['What does cheating mean to you, in plain words?','Which online behaviour would hurt you?','When did you last doubt me, and what helped?','What promise matters most to you?','What should we do if one of us feels tempted?','Is there anything you hide because you fear my reaction?','How can I say sorry in a way you believe?','What does privacy mean for each of us?'],
+'Money and future':['What did money feel like in your home growing up?','What is one thing worth saving for together?','How much can we each spend without asking?','Where do you see us in five years?','What family duty weighs on you?','What would a good ordinary week look like?','What are you afraid we will fight about later?','What dream have you stopped mentioning?'],
+'Fun':['What was your first thought when you met me?','Which film couple are we, and why?','What is my worst cooking disaster?','What song is ours?','If we had one free day tomorrow, what would we do?','What habit of mine makes you laugh?','What should we try once, just to say we did?','What would our film be called?'],
+'After a fight':['What did you hear me say that hurt?','What were you really asking for?','What part of this was mine?','What do you need before we can move on?','What should we do differently at the first sign next time?','What did I miss about your side?','Do you need space, words or a hug?','What are we both trying to protect?']};
+let dk='Getting closer',di=0;
+function deck(){const all=Object.values(DECK).flat(),free=!prem(),day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+ $('dks').innerHTML=free?'':Object.keys(DECK).map(k=>`<button data-dk="${k}" class="${k===dk?'go':''}">${k}</button>`).join('');
+ $('dq').textContent=free?all[day%all.length]:DECK[dk][di];$('dn').hidden=free;$('dUp').innerHTML=free?upsell('A new question comes every day. Premium opens all five decks.'):''}
+$('dks').onclick=e=>{const b=e.target.closest('[data-dk]');if(b){dk=b.dataset.dk;di=0;deck()}};$('dn').onclick=()=>{di=(di+1)%DECK[dk].length;deck()};
 /* ---------- private messages: ECDH P-256, HKDF-SHA-256, AES-256-GCM, all in the browser ---------- */
 const te=new TextEncoder(),td=new TextDecoder(),sub=globalThis.crypto?.subtle;
 const b64=b=>{let s='';for(const x of new Uint8Array(b))s+=String.fromCharCode(x);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
@@ -584,11 +629,11 @@ async function boot(){
  try{me=await get('me')}catch(e){mem=true}
  if(!me){me=await newMe();try{await put('me',me)}catch(e){mem=true;idb=null}}
  people=await get('people')||[];msgs=await get('msgs')||[];pending=await get('pending')||[];
- if(/^https?:$/.test(location.protocol)&&!window.claude)try{const r=await api('ping');relay=r.tabimood===true;if(relay)await api('register',{pub:me.pub,token:me.token})}catch(e){}
+ if(/^https?:$/.test(location.protocol)&&!window.claude)try{const r=await api('ping');relay=r.tabimood===true;if(relay){srv=r;await loadAcct();paid();await api('register',{pub:me.pub,token:me.token})}}catch(e){}
  $('code').value='tabi1.'+me.pub;$('inBox').hidden=relay;
  $('mState').textContent=(relay?'Messages are locked on your phone and only the other person can unlock them. The server passes on locked text it cannot read.':'Messages are locked on this device, and only the person you choose can unlock them. Here you carry the locked text yourself, by WhatsApp, SMS or email.')+(mem?' This browser is not letting the app save, so your code and chats disappear when you close the page.':'');
  people_();thread();purge();poll();if(relay)loadNew()}
-setInterval(poll,4000);setInterval(purge,20000);
+deck();setInterval(poll,4000);setInterval(purge,20000);
 /* ---------- live titles, only on your own server ---------- */
 async function loadNew(){for(const[k,el]of[['netflix','liveN'],['youtube','liveY']])try{const r=await api('new?src='+k);if(!r.items?.length)continue;$(el).innerHTML=r.items.map(x=>`<a class="panel live" href="${/^https:\/\//.test(x.url)?esc(x.url):'#watch'}"><b>${esc(x.title)}</b><span class="soft">${esc(x.note)}</span></a>`).join('');$(el+'B').hidden=false}catch(e){}}
 boot();

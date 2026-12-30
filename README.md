@@ -9,19 +9,22 @@ Render runs `server.js`, which serves the app from `docs/` and passes on locked 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/developermeshack/tabimood)
 
 ## Run it on your computer
-1. Install Node.js 22.
-2. In this folder run `npm start`, then open http://localhost:3000.
+`npm install`, then `DATABASE_URL=memory:// npm start`, and open http://localhost:3000. Run `npm test` to check everything.
 
-## Put it online
-Host this folder anywhere that runs Node or Docker and gives you an **https** address. Encryption does not work without https. Keep the `data` folder on permanent storage (`DATA_DIR`), or waiting messages are lost on restart.
-
+## Settings (Render > tabimood > Environment)
 | Setting | What it does |
 |---|---|
-| `TMDB_KEY` | Free key from themoviedb.org. Turns on "Just arrived on Netflix". Check TMDB's terms before you charge money. |
-| `YOUTUBE_KEY` | YouTube Data API key from Google Cloud. Turns on new long films from YouTube. |
-| `REGION` | Country for titles. Default `KE`. |
-| `DATA_DIR` | Where waiting messages are stored. Render's free plan has no permanent storage, so messages still waiting are lost when it restarts. Fine for trying out, not for real users. |
-| `BEHIND_PROXY` | Set to `1` if your host puts a proxy in front, as most do. |
+| `DATABASE_URL` | Postgres address. Render fills this in. |
+| `ADMIN_PASSWORD` | 12 or more characters. Opens the owner page at `/admin`. |
+| `PAYSTACK_SECRET_KEY` | Turns on payments and Premium limits. Without it, everything is free. |
+| `PRICE_MONTH`, `PRICE_YEAR` | Prices in Kenyan shillings. Default 299 and 2499. |
+| `RESEND_API_KEY`, `MAIL_FROM` | Password reset emails. |
+| `TMDB_KEY` | New Netflix movies. TMDB requires a commercial licence once you charge money. |
+| `YOUTUBE_KEY` | New long films from YouTube. |
+
+In Paystack, set the webhook address to `https://tabimood.onrender.com/api/paystack`.
+
+Premium limits are applied in the app itself, so a skilled person could get round them. Nothing private depends on them.
 
 ## Phones
 **Quickest:** open your https address on the phone. Android Chrome: menu, Install app. iPhone Safari: Share, Add to Home Screen.
@@ -39,7 +42,7 @@ Google Play and Apple both need a developer account and a privacy policy. Apple 
 ## How private messages work
 - Each device makes its own P-256 key. The private half cannot be exported by the page.
 - Each message gets its own AES-256-GCM key, from ECDH and HKDF-SHA-256 with a random salt. Changed messages are rejected.
-- The server stores locked messages until the phone confirms them, or 30 days. It cannot read them, but it can see who writes to whom, and when.
+- The database stores locked messages until the phone confirms them, or 30 days. It cannot read them, but it can see who writes to whom, and when.
 - People should compare the safety number once.
 
 **Limits to fix before a public launch**
